@@ -1,17 +1,45 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package model;
 
-/**
- *
- * @author paulosergio
- */
+import java.util.ArrayList;
+import java.util.List;
+
 public class Professional extends User {
-    
-    public Professional(Cpf cpf, EmailAddress email) {
-        super(cpf, email);
+    private double billing;
+    private List<Avaliability> avaliabilities = new ArrayList<>();
+    private Policy policy;
+
+    public Professional(String name, String cpf, String email, String password, double billing) {
+        super(name, cpf, email, password);
+        this.billing = billing;
     }
-    
+
+    public Professional(String name, String cpf, String email, String password, double billing, Policy policy) {
+        super(name, cpf, email, password);
+        this.billing = billing;
+        this.policy = policy;
+    }
+
+    public Iterable<Avaliability> getAvaliabilities() {
+        return avaliabilities;
+    }
+
+    public void addAvaliability(Avaliability avaliability) {
+        avaliabilities.add(avaliability);
+    }
+
+    public void removeAvaliability(Avaliability avaliability) {
+        avaliabilities.remove(avaliability);
+    }
+
+    public Policy getPolicy() {
+        return policy;
+    }
+
+    public void setPolicy(Policy policy) {
+        this.policy = policy;
+    }
+
+    public boolean checkAvaliability(Avaliability avaliability) {
+        return avaliabilities.contains(avaliability);
+    }
 }

@@ -1,17 +1,18 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package model;
 
-/**
- *
- * @author paulosergio
- */
 public class Customer extends User {
-    
-    public Customer(Cpf cpf, EmailAddress email) {
-        super(cpf, email);
+   private double totalBilling;
+
+    public Customer(String name, String cpf, String email, String password, double totalBilling) {
+        super(name, cpf, email, password);
+        this.totalBilling = totalBilling;
     }
-    
+
+    public double getTotalBilling() {
+        return totalBilling;
+    }
+
+    public void setTotalBilling(double totalBilling) {
+        this.totalBilling = totalBilling;
+    }
 }
