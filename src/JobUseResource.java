@@ -1,5 +1,3 @@
-package model;
-
 public class JobUseResource {
     private Job job;
     private Resource resource;

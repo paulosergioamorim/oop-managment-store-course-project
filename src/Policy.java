@@ -1,5 +1,3 @@
-package model;
-
 public class Policy {
     private String name;
     private int noticeTime;

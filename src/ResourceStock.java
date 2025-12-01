@@ -1,5 +1,3 @@
-package model;
-
 public class ResourceStock {
     private int count;
     private Resource resource;

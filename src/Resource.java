@@ -1,5 +1,3 @@
-package model;
-
 public class Resource {
     private String name;
     private boolean isConsumable;

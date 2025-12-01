@@ -1,5 +1,3 @@
-package model;
-
 public enum SchedulingStatus {
     PENDENTE("Pendente"),
     CONFIRMADO("Confirmado"),
