@@ -39,16 +39,14 @@ public class Avaliability {
 
     @Override
     public boolean equals(Object obj) {
-        if (!(obj instanceof Avaliability))
+        if (!(obj instanceof Avaliability avaliability))
             return false;
-
-        Avaliability avaliability = (Avaliability) obj;
 
         return this.dayOfWeek == avaliability.dayOfWeek && this.endHour == avaliability.endHour && this.startHour == avaliability.startHour;
     }
 
     @Override
     public String toString() {
-        return String.format("%s : %dh - %dh", dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.ENGLISH), startHour, endHour);
+        return String.format("%s : %dh - %dh", dayOfWeek.getDisplayName(TextStyle.FULL, Locale.of("pt", "BR")), startHour, endHour);
     }
 }

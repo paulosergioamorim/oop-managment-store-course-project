@@ -6,7 +6,7 @@ public enum SchedulingStatus {
     EM_EXECUCAO("Em execução"),
     FINALIZADO("Finalizado");
 
-    private String name;
+    private final String name;
 
     SchedulingStatus(String name) {
         this.name = name;
