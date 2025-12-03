@@ -1,3 +1,4 @@
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -9,6 +10,10 @@ public class Main {
     private final static List<Scheduling> schedulings = new ArrayList<>();
     private final static List<ResourceStock> resourceStocks = new ArrayList<>();
     private final static List<Policy> policies = new ArrayList<>();
+
+    public static boolean isTimeSlotFree(Professional prof, LocalDateTime newStart, LocalDateTime newEnd) {
+        return schedulings.stream().filter(s -> s.getProfessional().equals(prof)).filter(s -> s.getStatus() != SchedulingStatus.CANCELADO).noneMatch(s -> newStart.isBefore(s.getEndDateTime()) && s.getStartDateTime().isBefore(newEnd));
+    }
 
     public static void main(String[] args) {
         System.out.println("Hello World!");

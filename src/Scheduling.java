@@ -1,16 +1,24 @@
-import java.util.Date;
+import java.time.LocalDateTime;
 
 public class Scheduling {
     private boolean isUrgent;
     private double extra;
-    private Date date;
+    private LocalDateTime startDateTime;
+    private LocalDateTime endDateTime;
     private SchedulingStatus status;
+    private final Professional professional;
+    private final Customer customer;
+    private final Job job;
 
-    public Scheduling(boolean isUrgent, double extra, Date date) {
+    public Scheduling(boolean isUrgent, double extra, LocalDateTime startDateTime, LocalDateTime endDateTime, Professional professional, Customer customer, Job job) {
         this.isUrgent = isUrgent;
         this.extra = extra;
-        this.date = date;
-        status = SchedulingStatus.CONFIRMADO;
+        this.startDateTime = startDateTime;
+        this.endDateTime = endDateTime;
+        this.professional = professional;
+        this.customer = customer;
+        this.job = job;
+        this.status = SchedulingStatus.CONFIRMADO;
     }
 
     public void cancel() {
@@ -41,12 +49,12 @@ public class Scheduling {
         this.extra = extra;
     }
 
-    public Date getDate() {
-        return date;
+    public LocalDateTime getStartDateTime() {
+        return startDateTime;
     }
 
-    public void setDate(Date date) {
-        this.date = date;
+    public void setStartDateTime(LocalDateTime startDateTime) {
+        this.startDateTime = startDateTime;
     }
 
     public SchedulingStatus getStatus() {
@@ -55,5 +63,25 @@ public class Scheduling {
 
     public void setStatus(SchedulingStatus status) {
         this.status = status;
+    }
+
+    public Professional getProfessional() {
+        return professional;
+    }
+
+    public Customer getCustomer() {
+        return customer;
+    }
+
+    public Job getJob() {
+        return job;
+    }
+
+    public LocalDateTime getEndDateTime() {
+        return endDateTime;
+    }
+
+    public void setEndDateTime(LocalDateTime endDateTime) {
+        this.endDateTime = endDateTime;
     }
 }
