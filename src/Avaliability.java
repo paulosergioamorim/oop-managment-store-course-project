@@ -39,8 +39,7 @@ public class Avaliability {
 
     @Override
     public boolean equals(Object obj) {
-        if (!(obj instanceof Avaliability avaliability))
-            return false;
+        if (!(obj instanceof Avaliability avaliability)) return false;
 
         return this.dayOfWeek == avaliability.dayOfWeek && this.endHour == avaliability.endHour && this.startHour == avaliability.startHour;
     }

@@ -1,7 +1,7 @@
 CC = javac
 RUNTIME = java
 OUTDIR = target
-SOURCE = $(wildcard src/*.java)
+SOURCE = $(wildcard src/*.java src/**/*.java)
 EXEC_CLASS = Main
 
 make_outdir:
