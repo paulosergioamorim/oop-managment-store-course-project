@@ -1,22 +1,19 @@
+import java.util.regex.Pattern;
+
 public abstract class User {
+    private static final String cpfRegex = Pattern.compile("^\\d{3}\\.\\d{3}\\.\\d{3}-\\d{2}$").pattern();
+    private static final String emailRegex = Pattern.compile("[\\\\w.-]+@gmail\\.com").pattern();
+
     private String name;
     private String cpf;
     private String email;
-    private String password;
+    private String passwordHash;
 
     public User(String name, String cpf, String email, String password) {
-        this.name = name;
-        this.cpf = cpf;
-        this.email = email;
-        this.password = password;
-    }
-
-    public boolean isValidEmail() {
-        return true;
-    }
-
-    public boolean isValidCpf() {
-        return true;
+        setName(name);
+        setCpf(cpf);
+        setEmail(email);
+        setPasswordHash(StringHasher.hash(password));
     }
 
     public String getName() {
@@ -32,6 +29,9 @@ public abstract class User {
     }
 
     public void setCpf(String cpf) {
+        if (!cpf.matches(cpfRegex))
+            throw new DomainException("CPF COM FORMATO INVALIDO");
+
         this.cpf = cpf;
     }
 
@@ -40,15 +40,18 @@ public abstract class User {
     }
 
     public void setEmail(String email) {
+        if (!email.matches(emailRegex))
+            throw new DomainException("EMAIL COM FORMATO INVALIDO");
+
         this.email = email;
     }
 
-    public String getPassword() {
-        return password;
+    public String getPasswordHash() {
+        return passwordHash;
     }
 
-    public void setPassword(String password) {
-        this.password = password;
+    public void setPasswordHash(String passwordHash) {
+        this.passwordHash = passwordHash;
     }
 
     @Override
