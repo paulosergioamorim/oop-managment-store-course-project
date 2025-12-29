@@ -2,7 +2,7 @@ import java.util.regex.Pattern;
 
 public abstract class User {
     private static final String cpfRegex = Pattern.compile("^\\d{3}\\.\\d{3}\\.\\d{3}-\\d{2}$").pattern();
-    private static final String emailRegex = Pattern.compile("[\\\\w.-]+@gmail\\.com").pattern();
+    private static final String emailRegex = Pattern.compile("[\\w.-]+@gmail\\.com").pattern();
 
     private String name;
     private String cpf;
