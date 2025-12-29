@@ -156,6 +156,9 @@ public class Main {
 
 
     public static void main(String[] args) {
+        Admin admin = new Admin("ADMIN", "000.000.000-00", "admin@gmail.com", "admin");
+        users.add(admin);
+
         // noinspection InfiniteLoopStatement
         while (true) {
             if (!authService.isLogged())
