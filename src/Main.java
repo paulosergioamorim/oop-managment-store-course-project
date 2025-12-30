@@ -1,3 +1,7 @@
+import exceptions.DomainException;
+import models.*;
+import services.AuthService;
+
 import java.io.Console;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -24,11 +28,11 @@ public class Main {
         String password;
 
         if (console == null) {
-            System.out.print("Digite seu senha: ");
+            System.out.print("DIGITE SUA SENHA: ");
             password = sc.nextLine();
         } else {
             char[] passwordBytes = console
-                    .readPassword("Digite sua senha: ");
+                    .readPassword("DIGITE SUA SENHA: ");
             password = new String(passwordBytes);
         }
 
@@ -36,7 +40,7 @@ public class Main {
     }
 
     private static void signIn() {
-        System.out.print("Digite seu email: ");
+        System.out.print("DIGITE SEU EMAIL: ");
         String email = sc.nextLine();
         String password = readPassword();
 
@@ -48,11 +52,11 @@ public class Main {
     }
 
     private static void signUp() {
-        System.out.print("Digite seu nome: ");
+        System.out.print("DIGITE SEU NOME: ");
         String name = sc.nextLine();
-        System.out.print("Digite seu email: ");
+        System.out.print("DIGITE SEU EMAIL: ");
         String email = sc.nextLine();
-        System.out.print("Digite seu CPF: ");
+        System.out.print("DIGITE SEU CPF: ");
         String cpf = sc.nextLine();
         String password = readPassword();
 
@@ -69,10 +73,12 @@ public class Main {
 
         while(true) {
             System.out.printf("""
-                    === MENU DE CLIENTE LOGADO ===
+                    === MENU DE CLIENTE ===
                     BEM-VINDO, %s!
                     OPÇÕES GERAIS:
-                    0 - SAIR DO LOGIN
+                    0 - REALIZAR LOGOUT
+                    1 - VER MEUS AGENDAMENTOS
+                    2 - REALIZAR AGENDAMENTO
                     """, authService.getCurrentUser());
             option = Integer.parseInt(sc.nextLine());
 
@@ -93,10 +99,13 @@ public class Main {
 
         while(true) {
             System.out.printf("""
-                    === MENU DE PROFISSIONAL LOGADO ===
+                    === MENU DE PROFISSIONAL ===
                     BEM-VINDO, %s!
-                    OPÇÕES GERAIS:
-                    0 - SAIR DO LOGIN
+                    OPÇÕES:
+                    0 - REALIZAR LOGOUT
+                    1 - VER MEUS AGENDAMENTOS
+                    2 - DEFINIR QUAIS SERVICOS EU EXECUTO
+                    3 - DEFINIR MINHA POLITICA DE CANCELAMENTO
                     """, authService.getCurrentUser());
             option = Integer.parseInt(sc.nextLine());
 
@@ -117,10 +126,14 @@ public class Main {
 
         while(true) {
             System.out.printf("""
-                    === MENU DE ADMIN LOGADO ===
+                    === MENU DE ADMIN ===
                     BEM-VINDO, %s!
-                    OPÇÕES GERAIS:
-                    0 - SAIR DO LOGIN
+                    OPÇÕES:
+                    0 - REALIZAR LOGOUT
+                    1 - MENU PROFISSIONAIS
+                    2 - MENU SERVICOS
+                    3 - MENU RECURSOS
+                    4 - MENU POLITICAS
                     """, authService.getCurrentUser());
             option = Integer.parseInt(sc.nextLine());
 
@@ -156,8 +169,12 @@ public class Main {
 
 
     public static void main(String[] args) {
-        Admin admin = new Admin("ADMIN", "000.000.000-00", "admin@gmail.com", "admin");
-        users.add(admin);
+        try {
+            Admin admin = new Admin("ADMIN", "000.000.000-00", "admin@gmail.com", "admin");
+            users.add(admin);
+        } catch (DomainException e) {
+            throw new RuntimeException(e);
+        }
 
         // noinspection InfiniteLoopStatement
         while (true) {

@@ -1,3 +1,8 @@
+package services;
+
+import exceptions.DomainException;
+import models.User;
+
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;

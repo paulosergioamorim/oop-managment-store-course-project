@@ -1,3 +1,8 @@
+package models;
+
+import exceptions.DomainException;
+import services.StringHasher;
+
 import java.util.regex.Pattern;
 
 public abstract class User {
@@ -9,7 +14,7 @@ public abstract class User {
     private String email;
     private String passwordHash;
 
-    public User(String name, String cpf, String email, String password) {
+    public User(String name, String cpf, String email, String password) throws DomainException {
         setName(name);
         setCpf(cpf);
         setEmail(email);
@@ -28,7 +33,7 @@ public abstract class User {
         return cpf;
     }
 
-    public void setCpf(String cpf) {
+    public void setCpf(String cpf) throws DomainException {
         if (!cpf.matches(cpfRegex))
             throw new DomainException("CPF COM FORMATO INVALIDO");
 
@@ -39,7 +44,7 @@ public abstract class User {
         return email;
     }
 
-    public void setEmail(String email) {
+    public void setEmail(String email) throws DomainException {
         if (!email.matches(emailRegex))
             throw new DomainException("EMAIL COM FORMATO INVALIDO");
 

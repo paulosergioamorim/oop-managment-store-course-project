@@ -1,12 +1,14 @@
+package models;
+
 public class Job {
     private String name;
     private int estimatedTime;
     private double price;
 
     public Job(String name, int estimatedTime, double price) {
-        this.name = name;
-        this.estimatedTime = estimatedTime;
-        this.price = price;
+        setName(name);
+        setEstimatedTime(estimatedTime);
+        setPrice(price);
     }
 
     public String getName() {
