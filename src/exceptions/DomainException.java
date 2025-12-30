@@ -1,4 +1,6 @@
-public class DomainException extends RuntimeException {
+package exceptions;
+
+public class DomainException extends Exception {
     public DomainException() {
     }
 

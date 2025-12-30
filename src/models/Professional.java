@@ -1,19 +1,24 @@
+package models;
+
+import exceptions.DomainException;
+
 import java.time.DayOfWeek;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
 public class Professional extends User {
-    private double billing;
+    private final List<Job> jobs = new ArrayList<>();
     private final List<Avaliability> avaliabilities = new ArrayList<>();
+    private double billing;
     private Policy policy;
 
-    public Professional(String name, String cpf, String email, String password, double billing) {
+    public Professional(String name, String cpf, String email, String password, double billing) throws DomainException {
         super(name, cpf, email, password);
         this.billing = billing;
     }
 
-    public Professional(String name, String cpf, String email, String password, double billing, Policy policy) {
+    public Professional(String name, String cpf, String email, String password, double billing, Policy policy) throws DomainException {
         super(name, cpf, email, password);
         this.billing = billing;
         this.policy = policy;
@@ -21,6 +26,10 @@ public class Professional extends User {
 
     public Iterable<Avaliability> getAvaliabilities() {
         return avaliabilities;
+    }
+
+    public Iterable<Job> getJobs() {
+        return jobs;
     }
 
     public void addAvaliability(Avaliability avaliability) {
@@ -37,6 +46,10 @@ public class Professional extends User {
 
     public void setPolicy(Policy policy) {
         this.policy = policy;
+    }
+
+    public boolean canExecuteJob(Job job) {
+        return jobs.contains(job);
     }
 
     public boolean checkAvaliability(LocalDateTime date, int durationInHours) {
