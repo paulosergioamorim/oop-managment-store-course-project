@@ -13,22 +13,28 @@ public class Professional extends User {
     private double billing;
     private Policy policy;
 
+    public Professional(String name, String cpf, String email, String password) throws DomainException {
+        super(name, cpf, email, password);
+        setBilling(0);
+        setPolicy(null);
+    }
+
     public Professional(String name, String cpf, String email, String password, double billing) throws DomainException {
         super(name, cpf, email, password);
-        this.billing = billing;
+        setBilling(billing);
     }
 
     public Professional(String name, String cpf, String email, String password, double billing, Policy policy) throws DomainException {
         super(name, cpf, email, password);
-        this.billing = billing;
-        this.policy = policy;
+        setBilling(billing);
+        setPolicy(policy);
     }
 
-    public Iterable<Avaliability> getAvaliabilities() {
+    public List<Avaliability> getAvaliabilities() {
         return avaliabilities;
     }
 
-    public Iterable<Job> getJobs() {
+    public List<Job> getJobs() {
         return jobs;
     }
 
@@ -64,7 +70,10 @@ public class Professional extends User {
         return billing;
     }
 
-    public void setBilling(double billing) {
+    public void setBilling(double billing) throws DomainException {
+        if (billing < 0)
+            throw new DomainException("Faturamento do profissional não pode ser negativo");
+
         this.billing = billing;
     }
 }

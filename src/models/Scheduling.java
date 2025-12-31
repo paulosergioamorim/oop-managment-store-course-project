@@ -1,6 +1,10 @@
 package models;
 
+import exceptions.DomainException;
+
 import java.time.LocalDateTime;
+import java.util.LinkedList;
+import java.util.Queue;
 
 public class Scheduling {
     private boolean isUrgent;
@@ -13,21 +17,42 @@ public class Scheduling {
     private final Job job;
 
     public Scheduling(boolean isUrgent, double extra, LocalDateTime startDateTime, LocalDateTime endDateTime, Professional professional, Customer customer, Job job) {
-        this.isUrgent = isUrgent;
-        this.extra = extra;
-        this.startDateTime = startDateTime;
-        this.endDateTime = endDateTime;
+        setUrgent(isUrgent);
+        setExtra(extra);
+        setStartDateTime(startDateTime);
+        setEndDateTime(endDateTime);
+        setStatus(SchedulingStatus.PENDENTE);
         this.professional = professional;
         this.customer = customer;
         this.job = job;
-        this.status = SchedulingStatus.CONFIRMADO;
     }
 
     public void cancel() {
         status = SchedulingStatus.CANCELADO;
     }
 
+    /*
+     * O profissional confirma o agendamento
+     */
     public void confirm() {
+        Queue<JobUseResource> tx = new LinkedList<>(); // fila para transação
+        /*
+         * O código garante atomicidade na operação de descontar do estoque de todos os recursos
+         */
+        for (JobUseResource usingResource : job.getUsingResources()) {
+            ResourceStock stock = usingResource.getResource().getStock();
+            try {
+                stock.consume(usingResource.getUsingCount()); // tenta consumir a quantidade de cada recurso
+                tx.add(usingResource); // adiciona na transação
+            } catch (DomainException e) {
+                System.out.println(e.getMessage());
+                for (JobUseResource x : tx) {
+                    ResourceStock stock1 = x.getResource().getStock();
+                    stock1.increase(x.getUsingCount());
+                } // em caso de erro, devolve os estoques bem sucedidos
+                return;
+            }
+        }
         status = SchedulingStatus.CONFIRMADO;
     }
 
