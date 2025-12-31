@@ -3,16 +3,15 @@ package services;
 import exceptions.DomainException;
 import models.User;
 
-import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
 public class AuthService {
-    private final List<User> users;
     private User currentUser;
+    private final UsersService usersService;
 
-    public AuthService(List<User> users) {
-        this.users = users;
+    public AuthService(UsersService usersService) {
+        this.usersService = usersService;
     }
 
     public User getCurrentUser() {
@@ -20,7 +19,7 @@ public class AuthService {
     }
 
     public void signIn(String email, String password) throws DomainException {
-        Optional<User> existingUser = users.stream().filter(u -> Objects.equals(u.getEmail(), email)).findFirst();
+        Optional<User> existingUser = usersService.getUserByEmail(email);
 
         if (existingUser.isEmpty()) throw new DomainException("Usuário não cadastrado no sistema!");
 
@@ -34,18 +33,7 @@ public class AuthService {
     }
 
     public void signUp(User user) throws DomainException {
-        Optional<User> existingUserByCpf = users.stream().filter(u -> Objects.equals(user.getCpf(), u.getCpf())).findFirst();
-
-        if (existingUserByCpf.isPresent())
-            throw new DomainException("Um usuário com esse CPF já foi cadastrado!");
-
-        Optional<User> existingUserByEmail = users.stream().filter(u -> Objects.equals(user.getEmail(), u.getEmail())).findFirst();
-
-        if (existingUserByEmail.isPresent())
-            throw new DomainException("Um usuário com esse email já foi cadastrado!");
-
-        users.add(user);
-        System.out.println("Cadastro realizado com sucesso!");
+        usersService.add(user);
     }
 
     public void signOut() {

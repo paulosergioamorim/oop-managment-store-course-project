@@ -1,22 +1,14 @@
 package models;
 
+import exceptions.DomainException;
+
 public class JobUseResource {
-    private Job job;
     private Resource resource;
-    private int count;
+    private int usingCount;
 
-    public JobUseResource(Job job, Resource resource, int count) {
-        this.job = job;
-        this.resource = resource;
-        this.count = count;
-    }
-
-    public Job getJob() {
-        return job;
-    }
-
-    public void setJob(Job job) {
-        this.job = job;
+    public JobUseResource(Resource resource, int usingCount) throws DomainException {
+        setResource(resource);
+        setUsingCount(usingCount);
     }
 
     public Resource getResource() {
@@ -27,11 +19,14 @@ public class JobUseResource {
         this.resource = resource;
     }
 
-    public int getCount() {
-        return count;
+    public int getUsingCount() {
+        return usingCount;
     }
 
-    public void setCount(int count) {
-        this.count = count;
+    public void setUsingCount(int usingCount) throws DomainException {
+        if (usingCount < 0)
+            throw new DomainException("Quantidade de uso de recurso não pode ser negativa!");
+
+        this.usingCount = usingCount;
     }
 }
