@@ -9,7 +9,7 @@ import java.util.List;
 
 public class Professional extends User {
     private final List<Job> jobs = new ArrayList<>();
-    private final List<Avaliability> avaliabilities = new ArrayList<>();
+    private final List<Availability> availabilities = new ArrayList<>();
     private double billing;
     private Policy policy;
 
@@ -30,20 +30,20 @@ public class Professional extends User {
         setPolicy(policy);
     }
 
-    public List<Avaliability> getAvaliabilities() {
-        return avaliabilities;
+    public List<Availability> getAvailabilities() {
+        return availabilities;
     }
 
     public List<Job> getJobs() {
         return jobs;
     }
 
-    public void addAvaliability(Avaliability avaliability) {
-        avaliabilities.add(avaliability);
+    public void addAvailability(Availability availability) {
+        availabilities.add(availability);
     }
 
-    public void removeAvaliability(Avaliability avaliability) {
-        avaliabilities.remove(avaliability);
+    public void removeAvailability(Availability availability) {
+        availabilities.remove(availability);
     }
 
     public Policy getPolicy() {
@@ -58,12 +58,12 @@ public class Professional extends User {
         return jobs.contains(job);
     }
 
-    public boolean checkAvaliability(LocalDateTime date, int durationInHours) {
+    public boolean checkAvailability(LocalDateTime date, int durationInHours) {
         DayOfWeek dayOfWeek = date.getDayOfWeek();
         int startHour = date.getHour();
         int endHour = date.getHour() + durationInHours;
 
-        return avaliabilities.stream().filter(a -> a.getDayOfWeek() == dayOfWeek).anyMatch(a -> a.getStartHour() == startHour && a.getEndHour() == endHour);
+        return availabilities.stream().filter(a -> a.getDayOfWeek() == dayOfWeek).anyMatch(a -> a.getStartHour() == startHour && a.getEndHour() == endHour);
     }
 
     public double getBilling() {

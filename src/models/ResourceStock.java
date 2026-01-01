@@ -13,7 +13,7 @@ public class ResourceStock {
         setCount(count);
     }
 
-    private void setCount(int count) throws DomainException {
+    public void setCount(int count) throws DomainException {
         if (count < 0)
             throw new DomainException("Quantidade de estoque não pode ser negativa!");
 

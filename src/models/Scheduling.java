@@ -111,4 +111,9 @@ public class Scheduling {
     public void setEndDateTime(LocalDateTime endDateTime) {
         this.endDateTime = endDateTime;
     }
+
+    @Override
+    public String toString() {
+        return String.format("%s | Status: %s | Cliente: %s\n", job.getUsingResources(), status, customer);
+    }
 }
