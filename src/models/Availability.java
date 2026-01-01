@@ -4,12 +4,12 @@ import java.time.DayOfWeek;
 import java.time.format.TextStyle;
 import java.util.Locale;
 
-public class Avaliability {
+public class Availability {
     private DayOfWeek dayOfWeek;
     private int startHour;
     private int endHour;
 
-    public Avaliability(DayOfWeek dayOfWeek, int startHour, int endHour) {
+    public Availability(DayOfWeek dayOfWeek, int startHour, int endHour) {
         this.dayOfWeek = dayOfWeek;
         this.startHour = startHour;
         this.endHour = endHour;
@@ -41,7 +41,7 @@ public class Avaliability {
 
     @Override
     public boolean equals(Object obj) {
-        if (!(obj instanceof Avaliability avaliability)) return false;
+        if (!(obj instanceof Availability avaliability)) return false;
 
         return this.dayOfWeek == avaliability.dayOfWeek && this.endHour == avaliability.endHour && this.startHour == avaliability.startHour;
     }
