@@ -2,6 +2,7 @@ package menus;
 
 import exceptions.DomainException;
 import models.Job;
+import models.JobUseResource;
 import models.Resource;
 import services.JobsService;
 import services.ResourcesService;
@@ -11,10 +12,12 @@ import java.util.List;
 public class JobsMenu extends AbstractMenu {
     private final JobsService jobsService;
     private final ResourcesService resourcesService;
+    private final Runnable displayResources;
 
-    public JobsMenu(JobsService jobsService, ResourcesService resourcesService) {
+    public JobsMenu(JobsService jobsService, ResourcesService resourcesService, Runnable displayResources) {
         this.jobsService = jobsService;
         this.resourcesService = resourcesService;
+        this.displayResources = displayResources;
     }
 
     private void displayAll() {
@@ -27,7 +30,7 @@ public class JobsMenu extends AbstractMenu {
         }
 
         for (int i = 0; i < jobs.size(); i++)
-            System.out.printf("%d - %s", i, jobs.get(i));
+            System.out.printf("%d - %s\n", i, jobs.get(i));
 
         System.out.println("===");
     }
@@ -43,14 +46,14 @@ public class JobsMenu extends AbstractMenu {
         try {
             Job job = new Job(name, estimatedTime, price);
             jobsService.add(job);
-            System.out.println("SERVIÇO CADASTRADO COM SUCESSO!");
         } catch (DomainException e) {
             System.out.println(e.getMessage());
         }
     }
 
     private void removeJob() {
-        System.out.println("INSIRA O ÍNDICE DO SERVIÇO A SER REMOVIDO (CONSULTE VER TODOS OS SERVIÇOS SE NECESSÁRIO)");
+        displayAll();
+        System.out.print("INSIRA O ÍNDICE DO SERVIÇO A SER REMOVIDO: ");
         int idx = Integer.parseInt(sc.nextLine());
         try {
             jobsService.remove(idx);
@@ -63,11 +66,13 @@ public class JobsMenu extends AbstractMenu {
     }
 
     private void addResourceJob() {
-        System.out.println("INSIRA O ÍNDICE DO SERVIÇO: ");
+        displayAll();
+        System.out.print("INSIRA O ÍNDICE DO SERVIÇO: ");
         int idx1 = Integer.parseInt(sc.nextLine());
-        System.out.println("INSIRA O ÍNDICE DO RECURSO: ");
+        displayResources.run();
+        System.out.print("INSIRA O ÍNDICE DO RECURSO: ");
         int idx2 = Integer.parseInt(sc.nextLine());
-        System.out.println("INSIRA A QUANTIDADE DE UNIDADES QUE ESSE SERVIÇO USA DO RECURSO: ");
+        System.out.print("INSIRA A QUANTIDADE DE UNIDADES QUE ESSE SERVIÇO USA DO RECURSO: ");
         int usingCount = Integer.parseInt(sc.nextLine());
 
         try {
@@ -82,15 +87,36 @@ public class JobsMenu extends AbstractMenu {
     }
 
     private void removeResourceJob() {
-        System.out.println("INSIRA O ÍNDICE DO SERVIÇO: ");
+        displayAll();
+        System.out.print("INSIRA O ÍNDICE DO SERVIÇO: ");
         int idx1 = Integer.parseInt(sc.nextLine());
-        System.out.println("INSIRA O ÍNDICE DO RECURSO: ");
+        System.out.print("INSIRA O ÍNDICE DO RECURSO: ");
         int idx2 = Integer.parseInt(sc.nextLine());
 
         try {
             Job job = jobsService.getJobByIdx(idx1);
             Resource resource = resourcesService.getResourceByIdx(idx2);
             job.removeResource(resource);
+        } catch (IndexOutOfBoundsException e) {
+            System.out.println("ÍNDICE INVÁLIDO!");
+        } catch (DomainException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+    private void displayJobUseResources() {
+        displayAll();
+        System.out.print("INSIRA O ÍNDICE DO SERVIÇO: ");
+        int idx1 = Integer.parseInt(sc.nextLine());
+
+        try {
+            Job job = jobsService.getJobByIdx(idx1);
+            List<JobUseResource> jobResources = job.getUsingResources();
+
+            System.out.println("=== RECURSOS UTILIZADOS ===");
+            for (JobUseResource resource : jobResources)
+                System.out.printf("%s - QUANTIDADE UTILIZADA: %d\n", resource.getResource().getName(), resource.getUsingCount());
+            System.out.println("===");
         } catch (IndexOutOfBoundsException e) {
             System.out.println("ÍNDICE INVÁLIDO!");
         } catch (DomainException e) {
@@ -109,6 +135,7 @@ public class JobsMenu extends AbstractMenu {
                     3 - REMOVER SERVIÇOS
                     4 - ADICIONAR RECURSO COMO DEPENDENTE EM UM SERVIÇO
                     5 - REMOVER RECURSO COMO DEPENDENTE EM UM SERVIÇO
+                    6 - VER RECURSOS DEPENDENTES DE UM SERVIÇO
                     """);
             option = Integer.parseInt(sc.nextLine());
             switch (option) {
@@ -120,6 +147,7 @@ public class JobsMenu extends AbstractMenu {
                 case 3 -> removeJob();
                 case 4 -> addResourceJob();
                 case 5 -> removeResourceJob();
+                case 6 -> displayJobUseResources();
                 default -> System.out.println("OPÇÃO INVALIDA!");
             }
         }

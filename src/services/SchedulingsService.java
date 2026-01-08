@@ -1,14 +1,12 @@
 package services;
 
 import exceptions.DomainException;
-import models.Job;
-import models.Professional;
-import models.Scheduling;
-import models.SchedulingStatus;
+import models.*;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 public class SchedulingsService {
@@ -23,11 +21,8 @@ public class SchedulingsService {
         return schedulings;
     }
 
-    public List<Professional> getAvailableProfessionals(Job job, LocalDateTime startDateTime) {
-        int duration = job.getEstimatedTime();
-        LocalDateTime endDateTime = startDateTime.plusHours(duration);
-
-        return usersService.getProfessionals().stream().filter(p -> p.canExecuteJob(job)).filter(p -> p.checkAvailability(startDateTime, duration)).filter(p -> !hasConflict(p, startDateTime, endDateTime)).collect(Collectors.toList());
+    public List<Scheduling> getSchedulingsByCustomer(Customer customer) {
+        return schedulings.stream().filter(s -> Objects.equals(s.getCustomer(), customer)).toList();
     }
 
     private boolean hasConflict(Professional p, LocalDateTime start, LocalDateTime end) {
