@@ -29,6 +29,9 @@ public class JobsService {
     public void add(Job job) throws DomainException {
         if (jobs.stream().anyMatch(j -> j.getName().equals(job.getName())))
             throw new DomainException("JA EXISTE UM SERVIÇO CADASTRADO COM ESSE NOME!");
+
+        jobs.add(job);
+        System.out.println("SERVIÇO CADASTRADO COM SUCESSO!");
     }
 
     public void remove(int idx) throws IndexOutOfBoundsException, DomainException {

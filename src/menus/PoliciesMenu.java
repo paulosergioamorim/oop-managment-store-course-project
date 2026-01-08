@@ -23,7 +23,7 @@ public class PoliciesMenu extends AbstractMenu {
         }
 
         for (int i = 0; i < policies.size(); i++)
-            System.out.printf("%d - %s", i, policies.get(i));
+            System.out.printf("%d - %s\n", i, policies.get(i));
 
         System.out.println("===");
     }
@@ -31,7 +31,7 @@ public class PoliciesMenu extends AbstractMenu {
     private void addPolicy() {
         System.out.print("INSIRA O NOME DA POLITICA: ");
         String name = sc.nextLine();
-        System.out.print("INSIRA O TEMPO DE TOLERANCIA DA POLITICA: ");
+        System.out.print("INSIRA O TEMPO DE TOLERÂNCIA DA POLITICA: ");
         int noticeTime = Integer.parseInt(sc.nextLine());
         System.out.print("INSIRA A MULTA DA POLITICA: ");
         double fine = Double.parseDouble(sc.nextLine());
@@ -46,7 +46,8 @@ public class PoliciesMenu extends AbstractMenu {
     }
 
     private void removePolicy() {
-        System.out.println("INSIRA O ÍNDICE DA POLITICA A SER REMOVIDA (CONSULTE VER TODAS AS POLITICAS SE NECESSÁRIO)");
+        displayAll();
+        System.out.print("INSIRA O ÍNDICE DA POLITICA A SER REMOVIDA: ");
         int idx = Integer.parseInt(sc.nextLine());
         try {
             policiesService.remove(idx);

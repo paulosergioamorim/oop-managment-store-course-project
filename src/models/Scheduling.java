@@ -28,7 +28,15 @@ public class Scheduling {
     }
 
     public void cancel() {
+        if (status == SchedulingStatus.FINALIZADO || status == SchedulingStatus.CANCELADO)
+            throw new DomainException("ESTE AGENDAMENTO NÃO PODE SER CANCELADO.");
+
         status = SchedulingStatus.CANCELADO;
+        Policy policy = professional.getPolicy();
+
+        if (policy != null) {
+            customer.setTotalBilling(customer.getTotalBilling() + policy.getFine());
+        }
     }
 
     /*
@@ -54,6 +62,7 @@ public class Scheduling {
             }
         }
         status = SchedulingStatus.CONFIRMADO;
+        customer.setTotalBilling(customer.getTotalBilling() + job.getPrice());
     }
 
     public void reject() {
@@ -114,6 +123,6 @@ public class Scheduling {
 
     @Override
     public String toString() {
-        return String.format("%s | Status: %s | Cliente: %s\n", job.getUsingResources(), status, customer);
+        return String.format("%s | Status: %s | Cliente: %s", job.getUsingResources(), status, customer);
     }
 }

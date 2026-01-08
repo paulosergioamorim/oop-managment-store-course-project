@@ -43,6 +43,6 @@ public class Policy {
 
     @Override
     public String toString() {
-        return String.format("%s - até %dh antes - R$ %f\n", name, noticeTime, fine);
+        return String.format("%s - até %dh antes - R$ %f", name, noticeTime, fine);
     }
 }

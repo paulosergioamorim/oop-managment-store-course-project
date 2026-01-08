@@ -69,13 +69,13 @@ public class ProfessionalMenu extends AbstractMenu {
         System.out.println("SERVIÇOS QUE EXECUTO:");
         List<Job> jobs = getProfessional().getJobs();
         if (jobs.isEmpty()) System.out.println("NENHUM SERVIÇO ATRIBUÍDO.");
-        else for (int i = 0; i < jobs.size(); i++) System.out.printf("%d - %s\n", i, jobs.get(i));
+        else for (int i = 0; i < jobs.size(); i++) System.out.printf("%d - %s\n", i, jobs.get(i).getName());
     }
 
     private void addMyJob() {
         System.out.println("SERVIÇOS DISPONÍVEIS NO SISTEMA:");
         List<Job> allJobs = jobsService.getJobs();
-        for (int i = 0; i < allJobs.size(); i++) System.out.printf("%d - %s\n", i, allJobs.get(i));
+        for (int i = 0; i < allJobs.size(); i++) System.out.printf("%d - %s\n", i, allJobs.get(i).getName());
         System.out.println("SELECIONE O ÍNDICE DO SERVIÇO PARA ADICIONAR:");
         int idx = Integer.parseInt(sc.nextLine());
         try {
@@ -107,8 +107,8 @@ public class ProfessionalMenu extends AbstractMenu {
         List<Scheduling> list = schedulingsService.getSchedulingsByProfessional(getProfessional());
         if (list.isEmpty()) System.out.println("NENHUM AGENDAMENTO ENCONTRADO.");
         else for (int i = 0; i < list.size(); i++) {
-            Scheduling s = list.get(i);
-            System.out.printf("%d - %s", i, s);
+            Scheduling scheduling = list.get(i);
+            System.out.printf("%d - %scheduling", i, scheduling);
         }
     }
 
@@ -117,9 +117,11 @@ public class ProfessionalMenu extends AbstractMenu {
         System.out.println("SELECIONE O ÍNDICE DO AGENDAMENTO PARA CONFIRMAR:");
         int idx = Integer.parseInt(sc.nextLine());
         try {
-            List<Scheduling> list = schedulingsService.getSchedulingsByProfessional(getProfessional());
+            Professional professional = getProfessional();
+            List<Scheduling> list = schedulingsService.getSchedulingsByProfessional(professional);
             Scheduling s = list.get(idx);
             s.confirm();
+            professional.setBilling(professional.getBilling() + s.getJob().getPrice() + s.getExtra());
             System.out.println("AGENDAMENTO PROCESSADO. STATUS ATUAL: " + s.getStatus());
         } catch (IndexOutOfBoundsException e) {
             System.out.println("ÍNDICE INVÁLIDO.");

@@ -23,7 +23,7 @@ public class ResourcesMenu extends AbstractMenu {
         }
 
         for (int i = 0; i < resources.size(); i++)
-            System.out.printf("%d - %s", i, resources.get(i));
+            System.out.printf("%d - %s\n", i, resources.get(i));
 
         System.out.println("===");
     }
@@ -47,7 +47,8 @@ public class ResourcesMenu extends AbstractMenu {
     }
 
     private void removeResource() {
-        System.out.println("INSIRA O ÍNDICE DO RECURSO A SER REMOVIDO (CONSULTE VER TODAS OS RECURSOS SE NECESSÁRIO)");
+        displayAll();
+        System.out.print("INSIRA O ÍNDICE DO RECURSO A SER REMOVIDO: ");
         int idx = Integer.parseInt(sc.nextLine());
         try {
             resourcesService.remove(idx);
@@ -60,7 +61,8 @@ public class ResourcesMenu extends AbstractMenu {
     }
 
     private void increaseStockResource() {
-        System.out.println("INSIRA O ÍNDICE DO RECURSO (CONSULTE VER TODOS OS RECURSOS SE NECESSÁRIO)");
+        displayAll();
+        System.out.print("INSIRA O ÍNDICE DO RECURSO: ");
         int idx = Integer.parseInt(sc.nextLine());
 
         System.out.print("INSIRA A QUANTIDADE A SER ADICIONADA: ");
@@ -76,7 +78,8 @@ public class ResourcesMenu extends AbstractMenu {
     }
 
     private void decreaseStockResource() {
-        System.out.println("INSIRA O ÍNDICE DO RECURSO (CONSULTE VER TODOS OS RECURSOS SE NECESSÁRIO)");
+        displayAll();
+        System.out.print("INSIRA O ÍNDICE DO RECURSO: ");
         int idx = Integer.parseInt(sc.nextLine());
         System.out.print("INSIRA A QUANTIDADE A SER REMOVIDA: ");
         int amount = Integer.parseInt(sc.nextLine());

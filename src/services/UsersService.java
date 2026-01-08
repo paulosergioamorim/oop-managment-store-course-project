@@ -2,6 +2,7 @@ package services;
 
 import exceptions.DomainException;
 import models.Customer;
+import models.Job;
 import models.Professional;
 import models.User;
 
@@ -38,6 +39,10 @@ public class UsersService {
 
     public List<Professional> getProfessionals() {
         return users.stream().filter(Professional.class::isInstance).map(Professional.class::cast).toList();
+    }
+
+    public List<Professional> getProfessionalsByJob(Job job) {
+        return getProfessionals().stream().filter(p -> p.canExecuteJob(job)).toList();
     }
 
     public List<Customer> getCustomers() {
