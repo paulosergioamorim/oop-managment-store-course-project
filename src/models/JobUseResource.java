@@ -29,4 +29,9 @@ public class JobUseResource {
 
         this.usingCount = usingCount;
     }
+
+    @Override
+    public String toString() {
+        return String.format("%s (%d)", resource.getName(), usingCount);
+    }
 }
