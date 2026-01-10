@@ -3,7 +3,10 @@ import menus.*;
 import models.Admin;
 import models.Availability;
 import models.Customer;
+import models.Job;
+import models.Policy;
 import models.Professional;
+import models.Resource;
 import services.*;
 
 import java.time.DayOfWeek;
@@ -45,6 +48,29 @@ public class Main {
             Professional jorge = new Professional("Jorge Eletro", "555.555.555-55", "jorge@gmail.com", "jorge");
 
             List.of(admin, clara, roberto, mario, maria, jorge).forEach(usersService::add);
+
+            Job m = new Job("Manutenção de marcenaria", 2, 60);
+            Job e = new Job("Manutenção elétrica", 3, 80);
+            Job h = new Job("Instalação Hidraulica", 2, 80);
+            List.of(m, e, h).forEach(jobsService::add);
+
+            Resource prego = new Resource("Prego", true, 200);
+            Resource marreta = new Resource("Marreta", false, 3);
+            List.of(prego, marreta).forEach(resourcesService::add);
+            m.addResource(prego, 20);
+            h.addResource(marreta, 1); 
+
+            mario.getJobs().add(h);
+            maria.getJobs().add(e);
+            maria.getJobs().add(m);
+
+            Policy padrao = new Policy("Padrao", 8, 20);
+            Policy caro = new Policy("Caro", 20, 80);
+            List.of(padrao, caro).forEach(policiesService::add);
+
+            maria.setPolicy(padrao);
+            mario.setPolicy(caro);
+
             System.out.println("Dados de serviços domésticos carregados com sucesso!");
         } catch (DomainException e) {
             System.out.println("FALHA AO SEMEAR ENTIDADES!");

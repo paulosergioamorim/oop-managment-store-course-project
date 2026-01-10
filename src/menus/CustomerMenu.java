@@ -127,7 +127,7 @@ public class CustomerMenu extends AbstractMenu {
             Scheduling s = list.get(idx);
 
             if (s.getStatus() == SchedulingStatus.CONFIRMADO) {
-                s.finalize();
+                s.finish();
                 System.out.println("AGENDAMENTO FINALIZADO COM SUCESSO. OBRIGADO!");
             } else {
                 System.out.println("APENAS AGENDAMENTOS CONFIRMADOS PODEM SER FINALIZADOS PELO CLIENTE.");
