@@ -35,7 +35,7 @@ public abstract class User {
 
     public void setCpf(String cpf) throws DomainException {
         if (!cpf.matches(cpfRegex))
-            throw new DomainException("CPF COM FORMATO INVALIDO");
+            throw new DomainException("CPF INVALIDO (DIGITE NO FORMATO 111.222.333-44)");
 
         this.cpf = cpf;
     }
@@ -46,7 +46,7 @@ public abstract class User {
 
     public void setEmail(String email) throws DomainException {
         if (!email.matches(emailRegex))
-            throw new DomainException("EMAIL COM FORMATO INVALIDO");
+            throw new DomainException("EMAIL INVALIDO (DIGITE NO FORMATO algumacoisa@gmail.com)");
 
         this.email = email;
     }
