@@ -147,7 +147,7 @@ public class Scheduling {
         return job.getPrice();
     }
 
-    public void finalize() {
+    public void finish() {
         for (int i = 0; i < job.getUsingResources().size(); i++) {
             JobUseResource usingResource = job.getUsingResources().get(i);
             Resource r = usingResource.getResource();
