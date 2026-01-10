@@ -61,10 +61,8 @@ public class Scheduling {
      */
     public void confirm() {
         Queue<JobUseResource> tx = new LinkedList<>(); // fila para transação
-        /*
-         * O código garante atomicidade na operação de descontar do estoque de todos os recursos
-         */
-        for (JobUseResource usingResource : job.getUsingResources()) {
+        for (int i = 0; i < job.getUsingResources().size(); i++) {
+            JobUseResource usingResource = job.getUsingResources().get(i);
             ResourceStock stock = usingResource.getResource().getStock();
             try {
                 stock.consume(usingResource.getUsingCount()); // tenta consumir a quantidade de cada recurso
@@ -150,6 +148,16 @@ public class Scheduling {
     }
 
     public void finalize() {
+        for (int i = 0; i < job.getUsingResources().size(); i++) {
+            JobUseResource usingResource = job.getUsingResources().get(i);
+            Resource r = usingResource.getResource();
+            ResourceStock stock = r.getStock();
+            if (!r.isConsumable()) {
+                /* devolve o recurso para o estoque */
+                stock.increase(usingResource.getUsingCount());
+            }
+        }
+
         this.setStatus(SchedulingStatus.FINALIZADO);
         customer.setTotalBilling(customer.getTotalBilling() + this.getPrice());
         professional.setBilling(professional.getBilling() + this.getPrice());
