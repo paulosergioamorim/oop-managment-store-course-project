@@ -1,5 +1,7 @@
 package models;
 
+import java.time.LocalDateTime;
+
 import exceptions.DomainException;
 
 public class Policy {
@@ -31,8 +33,12 @@ public class Policy {
         this.noticeTime = noticeTime;
     }
 
-    public double getFine() {
-        return fine;
+    public double getFine(Scheduling s) {
+        if (LocalDateTime.now().isAfter(s.getStartDateTime().minusHours(noticeTime))){
+            return fine;
+        } else {
+            return 0;
+        }
     }
 
     public void setFine(double fine) throws DomainException {

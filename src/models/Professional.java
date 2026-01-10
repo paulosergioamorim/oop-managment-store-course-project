@@ -62,8 +62,20 @@ public class Professional extends User {
         DayOfWeek dayOfWeek = date.getDayOfWeek();
         int startHour = date.getHour();
         int endHour = date.getHour() + durationInHours;
+        
+        // tava dando algum erro (testei criando um agendamento para o mário no dia 12/01/2026 às 8:00)
+        //return availabilities.stream().filter(a -> a.getDayOfWeek() == dayOfWeek).anyMatch(a -> a.getStartHour() == startHour && a.getEndHour() == endHour);
+       
+        for (int i = 0; i < availabilities.size(); i++) {
+            Availability a = availabilities.get(i);
 
-        return availabilities.stream().filter(a -> a.getDayOfWeek() == dayOfWeek).anyMatch(a -> a.getStartHour() == startHour && a.getEndHour() == endHour);
+            if (!a.getDayOfWeek().equals(dayOfWeek)) continue; // doesnt work that day
+            if (!(a.getStartHour() <= startHour && a.getEndHour() >= endHour)) continue; // doesnt work that hour
+
+            return true;
+        }
+        
+        return false;
     }
 
     public double getBilling() {

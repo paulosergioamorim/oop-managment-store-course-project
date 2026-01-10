@@ -25,16 +25,35 @@ public class SchedulingsService {
         return schedulings.stream().filter(s -> Objects.equals(s.getCustomer(), customer)).toList();
     }
 
-    private boolean hasConflict(Professional p, LocalDateTime start, LocalDateTime end) {
-        return schedulings.stream().filter(s -> s.getProfessional().equals(p)).filter(s -> s.getStatus() != SchedulingStatus.CANCELADO && s.getStatus() != SchedulingStatus.REJEITADO).anyMatch(existing -> start.isBefore(existing.getEndDateTime()) && end.isAfter(existing.getStartDateTime()));
+    private List<Scheduling> getConflict(Professional p, LocalDateTime start, LocalDateTime end) {
+        /* there should possibly be only one conflicting scheduling, returning a list for safety */
+        return schedulings.stream().filter(s -> s.getProfessional().equals(p)).filter(s -> s.getStatus() != SchedulingStatus.CANCELADO && s.getStatus() != SchedulingStatus.REJEITADO).filter(existing -> start.isBefore(existing.getEndDateTime()) && end.isAfter(existing.getStartDateTime())).toList();
     }
 
     public void add(Scheduling scheduling) throws DomainException {
         if (!scheduling.getProfessional().canExecuteJob(scheduling.getJob()))
             throw new DomainException("O profissional selecionado não realiza este tipo de serviço!");
+        
+        List<Scheduling> conflicting = getConflict(scheduling.getProfessional(), scheduling.getStartDateTime(), scheduling.getEndDateTime());
+        if (!conflicting.isEmpty()) {
+            if (scheduling.isUrgent()) {
+                /* checks if any conflicting scheduling is also urgent */
+                for (int i = 0; i < conflicting.size(); i++) {
+                    if(conflicting.get(i).isUrgent()) {
+                        throw new DomainException("O profissional já possui outro agendamento URGENTE neste horário!");
+                    }
+                }
 
-        if (hasConflict(scheduling.getProfessional(), scheduling.getStartDateTime(), scheduling.getEndDateTime()))
-            throw new DomainException("O profissional já possui outro agendamento neste horário!");
+                /* cancel any conflicting scheduling */
+                for (int i = 0; i < conflicting.size(); i++) {
+                    if(conflicting.get(i).isActive()) {
+                        conflicting.get(i).cancel("Surgiu um agendamento urgente no mesmo horário.");
+                    }
+                }
+            } else {
+                throw new DomainException("O profissional já possui outro agendamento neste horário!");
+            }
+        }
 
         schedulings.add(scheduling);
         System.out.println("Agendamento solicitado com sucesso!");
