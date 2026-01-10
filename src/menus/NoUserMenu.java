@@ -42,9 +42,9 @@ public class NoUserMenu extends AbstractMenu {
     private void signUp() {
         System.out.print("DIGITE SEU NOME: ");
         String name = sc.nextLine();
-        System.out.print("DIGITE SEU EMAIL: ");
+        System.out.print("DIGITE SEU EMAIL (NESTE FORMATO algumacoisa@gmail.com): ");
         String email = sc.nextLine();
-        System.out.print("DIGITE SEU CPF: ");
+        System.out.print("DIGITE SEU CPF (NESTE FORMATO 111.222.333-44): ");
         String cpf = sc.nextLine();
         String password = readPassword();
         System.out.println("DIGITE O TIPO DE USUÁRIO ('c' PARA CLIENTE e 'p' PARA PROFISSIONAL): ");
