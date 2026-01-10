@@ -8,7 +8,6 @@ import java.util.Queue;
 
 public class Scheduling {
     private boolean isUrgent;
-    private double extra;
     private LocalDateTime startDateTime;
     private LocalDateTime endDateTime;
     private SchedulingStatus status;
@@ -16,9 +15,8 @@ public class Scheduling {
     private final Customer customer;
     private final Job job;
 
-    public Scheduling(boolean isUrgent, double extra, LocalDateTime startDateTime, LocalDateTime endDateTime, Professional professional, Customer customer, Job job) {
+    public Scheduling(boolean isUrgent, LocalDateTime startDateTime, LocalDateTime endDateTime, Professional professional, Customer customer, Job job) {
         setUrgent(isUrgent);
-        setExtra(extra);
         setStartDateTime(startDateTime);
         setEndDateTime(endDateTime);
         setStatus(SchedulingStatus.PENDENTE);
@@ -31,12 +29,31 @@ public class Scheduling {
         if (status == SchedulingStatus.FINALIZADO || status == SchedulingStatus.CANCELADO)
             throw new DomainException("ESTE AGENDAMENTO NÃO PODE SER CANCELADO.");
 
-        status = SchedulingStatus.CANCELADO;
-        Policy policy = professional.getPolicy();
-
-        if (policy != null) {
-            customer.setTotalBilling(customer.getTotalBilling() + policy.getFine());
+        /* no fee if the professional hasnt confirmed yet */
+        if (status != SchedulingStatus.PENDENTE) {
+            Policy policy = professional.getPolicy();
+            if (policy != null) {
+                System.out.println("O cliente " + this.customer + " reberá uma multa de R$" + policy.getFine(this) + " por esse cancelamento");
+                customer.setTotalBilling(customer.getTotalBilling() + policy.getFine(this));
+            }
         }
+
+        status = SchedulingStatus.CANCELADO;
+    }
+
+    /*
+     * Used by system automatic cancelation (urgent schedulings)
+     * does not apply any fee.
+     */
+    public void cancel(String msg) {
+        if (status == SchedulingStatus.FINALIZADO || status == SchedulingStatus.CANCELADO)
+            throw new DomainException("ESTE AGENDAMENTO NÃO PODE SER CANCELADO.");
+
+        status = SchedulingStatus.CANCELADO;
+
+        System.out.println("O sistema cancelou automáticamete o agendamento:");
+        System.out.println(this);
+        System.out.println("Motivo: " + msg);
     }
 
     /*
@@ -62,7 +79,8 @@ public class Scheduling {
             }
         }
         status = SchedulingStatus.CONFIRMADO;
-        customer.setTotalBilling(customer.getTotalBilling() + job.getPrice());
+        // customer.setTotalBilling(customer.getTotalBilling() + job.getPrice());
+        /* the payment is confirmed when the schedulling is finalized by the custumer. */
     }
 
     public void reject() {
@@ -75,14 +93,6 @@ public class Scheduling {
 
     public void setUrgent(boolean urgent) {
         isUrgent = urgent;
-    }
-
-    public double getExtra() {
-        return extra;
-    }
-
-    public void setExtra(double extra) {
-        this.extra = extra;
     }
 
     public LocalDateTime getStartDateTime() {
@@ -124,5 +134,24 @@ public class Scheduling {
     @Override
     public String toString() {
         return String.format("%s | Status: %s | Cliente: %s", job.getUsingResources(), status, customer);
+    }
+
+    public Boolean isActive() {
+        SchedulingStatus s = this.getStatus();
+        return s != SchedulingStatus.CANCELADO && s != SchedulingStatus.FINALIZADO && s != SchedulingStatus.REJEITADO;
+    }
+
+    public double getPrice() {
+        if (this.isUrgent()) {
+            return job.getPrice() + (job.getPrice() * 0.5);
+        }
+
+        return job.getPrice();
+    }
+
+    public void finalize() {
+        this.setStatus(SchedulingStatus.FINALIZADO);
+        customer.setTotalBilling(customer.getTotalBilling() + this.getPrice());
+        professional.setBilling(professional.getBilling() + this.getPrice());
     }
 }

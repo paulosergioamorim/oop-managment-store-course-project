@@ -92,7 +92,7 @@ public class CustomerMenu extends AbstractMenu {
             System.out.print("É URGENTE? (s/n): ");
             boolean isUrgent = sc.nextLine().equalsIgnoreCase("s");
 
-            Scheduling newScheduling = new Scheduling(isUrgent, 0.0, startDateTime, endDateTime, selectedPro, getCustomer(), selectedJob);
+            Scheduling newScheduling = new Scheduling(isUrgent, startDateTime, endDateTime, selectedPro, getCustomer(), selectedJob);
 
             schedulingsService.add(newScheduling);
         } catch (IndexOutOfBoundsException e) {
@@ -127,7 +127,7 @@ public class CustomerMenu extends AbstractMenu {
             Scheduling s = list.get(idx);
 
             if (s.getStatus() == SchedulingStatus.CONFIRMADO) {
-                s.setStatus(SchedulingStatus.FINALIZADO);
+                s.finalize();
                 System.out.println("AGENDAMENTO FINALIZADO COM SUCESSO. OBRIGADO!");
             } else {
                 System.out.println("APENAS AGENDAMENTOS CONFIRMADOS PODEM SER FINALIZADOS PELO CLIENTE.");
@@ -135,6 +135,32 @@ public class CustomerMenu extends AbstractMenu {
         } catch (Exception e) {
             System.out.println("OPERAÇÃO INVÁLIDA.");
         }
+    }
+
+    private void realizePayment() throws DomainException{
+        Customer c = getCustomer();
+
+        if (c.getTotalBilling() <= 0) {
+            System.out.println("NADA A PAGAR");
+            return;
+        }
+
+        System.out.println("VALOR TOTAL DA CONTA (A PAGAR): R$" + c.getTotalBilling());
+        System.out.println("DIGITE O VALOR A SER PAGO: ");
+        Double value = Double.parseDouble(sc.nextLine());
+
+        if (value <= 0) {
+            System.out.println("O valor a ser pago deve ser positivo");
+            return;
+        }
+
+        if (value > c.getTotalBilling()) {
+            System.out.println("O VALOR FORNECIDO É MAIOR DO QUE A CONTA. TROCO: " + (value - c.getTotalBilling()));
+            c.setTotalBilling(0);
+            return;
+        }
+
+        c.setTotalBilling(c.getTotalBilling() - value);
     }
 
     @Override
@@ -149,6 +175,7 @@ public class CustomerMenu extends AbstractMenu {
                     2 - REALIZAR AGENDAMENTO
                     3 - CANCELAR AGENDAMENTO
                     4 - MARCAR AGENDAMENTO COMO FINALIZADO
+                    5 - REALIZAR PAGAMENTO
                     """, authService.getCurrentUser());
 
             try {
@@ -167,6 +194,7 @@ public class CustomerMenu extends AbstractMenu {
                 case 2 -> requestScheduling();
                 case 3 -> cancelScheduling();
                 case 4 -> finalizeScheduling();
+                case 5 -> realizePayment();
                 default -> System.out.println("OPÇÃO INVÁLIDA!");
             }
         }

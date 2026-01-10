@@ -108,7 +108,7 @@ public class ProfessionalMenu extends AbstractMenu {
         if (list.isEmpty()) System.out.println("NENHUM AGENDAMENTO ENCONTRADO.");
         else for (int i = 0; i < list.size(); i++) {
             Scheduling scheduling = list.get(i);
-            System.out.printf("%d - %scheduling", i, scheduling);
+            System.out.printf("%d - %s\n", i, scheduling);
         }
     }
 
@@ -121,7 +121,7 @@ public class ProfessionalMenu extends AbstractMenu {
             List<Scheduling> list = schedulingsService.getSchedulingsByProfessional(professional);
             Scheduling s = list.get(idx);
             s.confirm();
-            professional.setBilling(professional.getBilling() + s.getJob().getPrice() + s.getExtra());
+            professional.setBilling(professional.getBilling() + s.getPrice());
             System.out.println("AGENDAMENTO PROCESSADO. STATUS ATUAL: " + s.getStatus());
         } catch (IndexOutOfBoundsException e) {
             System.out.println("ÍNDICE INVÁLIDO.");
